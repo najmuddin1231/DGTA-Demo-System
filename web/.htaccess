@@ -1,0 +1,43 @@
+RewriteEngine on
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule . index.php [L]
+
+# Prevent Clickjacking (Uncomment in production)
+Header set X-Frame-Options "SAMEORIGIN"
+
+# Enable XSS Protection (Uncomment in production)
+Header set X-XSS-Protection "1; mode=block"
+
+# Prevent MIME Sniffing (Uncomment in production)
+Header set X-Content-Type-Options "nosniff"
+
+# Set Strict Referrer Policy (Uncomment in production)
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+# Block bad bots (Uncomment in production)
+RewriteCond %{HTTP_USER_AGENT} (badbot1|badbot2|badbot3) [NC]
+RewriteRule .* - [F,L]
+
+# Limit file upload size to 10MB (Uncomment in production)
+# LimitRequestBody 10485760
+
+# Prevent hotlinking (Uncomment in production)
+# RewriteCond %{HTTP_REFERER} !^$
+# RewriteCond %{HTTP_REFERER} !^https://(www\.)?yourdomain\.com/ [NC]
+# RewriteRule \.(jpg|jpeg|png|gif|mp4|pdf)$ - [F,NC]
+
+# Custom error pages
+ErrorDocument 403 /EPCv2/404.html
+ErrorDocument 404 /EPCv2/404.html
+
+# Disable ETags (Uncomment in production)
+# FileETag None
+
+# Set Cache-Control headers (Uncomment in production)
+<FilesMatch "\.(html|css|js|jpg|jpeg|png|gif|ico)$">
+    Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>
+
+# Disable directory listing
+Options -Indexes

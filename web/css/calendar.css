@@ -1,0 +1,49 @@
+/* Calendar height */
+#calendar {
+    height: 500px;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 300px;
+    overflow-x: auto;
+}
+
+/* Filter box styling */
+.filter-box {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+.filter-box input {
+    margin-right: 10px;
+    transform: scale(1.2); /* Make the checkbox slightly bigger */
+}
+
+/* Color codes for each event type */
+.filter-audit { background-color: #28B78D; }  /* Teal */
+.filter-annual { background-color: #2E6EB5; }    /* Blue */
+.filter-medical { background-color: #E65794; }   /* Pink */
+.filter-compassion { background-color: #6CB34A; } /* Green */
+.filter-unpaid { background-color: #1D1D1D; }    /* Black */
+.filter-lieu { background-color: #D9912C; }    /* Orange */
+.filter-covid { background-color: #E73C2C; }   /* Red */
+.filter-other { background-color: #1D1D1D; }    /* Black */
+.filter-pending { background-color: #4AAAD8; }  /* Light Blue */
+.filter-holiday { background-color: #83539C; }  /* Purple */
+.filter-school { background-color: #D9912C; }   /* Orange */
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .calendar-wrapper {
+        flex-direction: column;
+    }
+    .calendar-container, .filter-container {
+        max-width: 100%;
+    }
+}
